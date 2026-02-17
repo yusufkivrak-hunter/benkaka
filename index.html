@@ -1,0 +1,510 @@
+
+</html<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DİKKAT: Ultra Taha, Yakup & Ergincan Trolleme Alanı!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kaka-brown: #3d2b1f;
+            --gold: #ffc107;
+            --troll-bg: #1a0f0a;
+            --chaos-bg: #1a0f0a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--troll-bg);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            transition: background-color 0.5s ease;
+        }
+
+        body.chaos-active {
+            background-color: #4b2c20 !important;
+            animation: flash-bg 0.2s infinite;
+        }
+
+        @keyframes flash-bg {
+            0% { background-color: #4b2c20; }
+            50% { background-color: #2a1b12; }
+            100% { background-color: #4b2c20; }
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, #3d2b1f 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #2a1b12 0%, transparent 40%),
+                #0a0502;
+        }
+
+        #custom-cursor {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.05s linear;
+        }
+
+        /* Geri Sayım Overlay */
+        #countdown-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #countdown-number {
+            font-size: 15rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 50px rgba(255, 193, 7, 0.5);
+            z-index: 2;
+        }
+
+        .system-warning {
+            position: absolute;
+            color: #ff0000;
+            font-family: monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            pointer-events: none;
+            animation: blink 0.1s infinite;
+            z-index: 3;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .troll-title {
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(4rem, 15vw, 10rem);
+            line-height: 0.8;
+            text-transform: uppercase;
+            filter: drop-shadow(10px 10px 0px var(--kaka-brown));
+            animation: shake 0.2s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -3px) rotate(-2deg); }
+            50% { transform: translate(-4px, 1px) rotate(2deg); }
+            75% { transform: translate(3px, 3px) rotate(-1deg); }
+            100% { transform: translate(1px, -2px) rotate(0deg); }
+        }
+
+        .glass-box {
+            background: rgba(61, 43, 31, 0.4);
+            backdrop-filter: blur(20px);
+            border: 5px solid var(--kaka-brown);
+            border-radius: 40px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .runaway-btn {
+            position: relative;
+            transition: all 0.1s ease-out;
+            z-index: 100;
+        }
+
+        .btn-troll {
+            background: var(--kaka-brown);
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-bottom: 8px solid #1a0f0a;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .click-emoji {
+            position: fixed;
+            font-size: 50px;
+            pointer-events: none;
+            z-index: 10000;
+            animation: fly-up 1s forwards ease-out;
+        }
+
+        @keyframes fly-up {
+            0% { transform: translateY(0) scale(1) rotate(0); opacity: 1; }
+            100% { transform: translateY(-600px) scale(3) rotate(720deg); opacity: 0; }
+        }
+
+        .taunt-text {
+            position: fixed;
+            color: var(--gold);
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 50;
+            font-family: 'Comic Neue', cursive;
+            animation: fade-out 2s forwards;
+            text-shadow: 2px 2px #000;
+        }
+
+        @keyframes fade-out {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(2.5); }
+        }
+
+        .insult-card {
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 10px solid var(--kaka-brown);
+            margin: 10px 0;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .friend-header {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Geri Sayım Ekranı -->
+    <div id="countdown-overlay">
+        <div id="countdown-number">5</div>
+        <div id="countdown-emoji" style="font-size: 100px;">💩</div>
+        <div id="warning-container"></div>
+    </div>
+
+    <div id="custom-cursor">💩</div>
+    
+    <div id="canvas-container">
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Giriş -->
+    <section id="top-section">
+        <div class="reveal active text-center">
+            <p id="main-status" class="text-red-600 font-black tracking-[0.5em] mb-4 animate-pulse">BFL'NİN YÜZ KARALARI PANELİ</p>
+            <h1 id="main-title" class="troll-title text-white">BEN<br><span class="text-yellow-800">KAKA</span><br><span class="text-blue-500 text-6xl">& CO</span></h1>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-yellow-900 text-white px-4 py-2 font-bold -rotate-6">TAHA: LİDER 💩</div>
+                <div class="bg-blue-900 text-white px-4 py-2 font-bold rotate-6">YAKUP: UYKUCU 💤</div>
+                <div class="bg-red-900 text-white px-4 py-2 font-bold -rotate-3">ERGİNCAN: POMPA 💨</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yakup -->
+    <section>
+        <div class="reveal glass-box border-blue-500">
+            <h2 class="friend-header text-blue-400">YAKUP (EL PİPİ)</h2>
+            <p class="text-xl mb-6 italic">"Okulun en ön sırasında horlama senfonisi şefi."</p>
+            <div class="space-y-3" id="yakup-insults">
+                <div class="insult-card">Yakup'un gözleri sadece teneffüs zili çalınca açılır.</div>
+                <div class="insult-card">"Hocam valla uyumuyorum" derken ağzının kenarında yastık izi vardır.</div>
+            </div>
+            <div class="mt-10 runaway-btn">
+                <button onclick="spawnTaunt('Yakup yine sızdı!', event)" class="btn-troll bg-blue-700 w-full">YAKUP'U UYANDIR (İMKANSIZ)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ergincan -->
+    <section>
+        <div class="reveal glass-box border-red-500">
+            <h2 class="friend-header text-red-400">ERGİNCAN (POMPACAN)</h2>
+            <p class="text-xl mb-6 italic">"Taha'nın yanındaki en büyük kaos kaynağı."</p>
+            <div class="space-y-3" id="ergincan-insults">
+                <div class="insult-card">Ergincan'ın tek stratejisi Taha'yı daha çok trollemetir.</div>
+                <div class="insult-card">"Pompalama" dendiğinde akla gelen tek isim.</div>
+            </div>
+            <div class="mt-10 runaway-btn">
+                <button onclick="spawnTaunt('Ergincan gazı verdi!', event)" class="btn-troll bg-red-700 w-full">ERGİNCAN'I GAZA GETİR</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simülatör -->
+    <section>
+        <div class="reveal glass-box text-center bg-zinc-900/50">
+            <h2 class="text-3xl font-black mb-12">TOPLU TROLLEME PANELİ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="runaway-btn">
+                    <button onclick="spawnTaunt('Hepiniz botsunuz!', event)" class="btn-troll bg-zinc-800 w-full">HEPSİNE BOT DE</button>
+                </div>
+                <div class="runaway-btn">
+                    <button onclick="spawnTaunt('BFL Sizi Bekliyor!', event)" class="btn-troll bg-zinc-800 w-full">DERS ÇALIŞIN DE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final -->
+    <section>
+        <div class="reveal text-center">
+            <h2 class="text-7xl font-black mb-10 animate-bounce">SİTEYİ TERK ET!</h2>
+            <p class="mb-10 text-red-500 font-bold">YAKUP UYANDI, ERGİNCAN GELİYOR, TAHA ZATEN KAKA!</p>
+            <button onclick="startCountdown()" class="btn-troll bg-white text-black text-4xl">KAKA PATLAMASI BAŞLAT</button>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        const cursor = document.getElementById('custom-cursor');
+        let particles = [];
+        const mouse = { x: -100, y: -100, radius: 250 };
+
+        const taunts = [
+            "Taha uyuyor!", "Yakup sızdı!", "Ergincan boş yapıyor!", 
+            "75K kupa çöp!", "El Popo!", "BFL Kaçkınları", "Kaka kokusu!",
+            "Yakup'un yastığı nerede?", "Ergincan pompalıyor!"
+        ];
+
+        const warnings = [
+            "KRİTİK HATA: TAHA TESPİT EDİLDİ",
+            "SİSTEM ÇÖKÜYOR: KAKA OVERLOAD",
+            "YAKUP HORLAMASI DESİBEL SINIRINI AŞTI",
+            "ERGİNCAN POMPA MODU AKTİF",
+            "BFL GÜVENLİK DUVARI YIKILDI",
+            "BRAWL STARS SUNUCULARI PATLADI"
+        ];
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+            cursor.style.left = e.x + 'px';
+            cursor.style.top = e.y + 'px';
+
+            document.querySelectorAll('.runaway-btn').forEach(btn => {
+                const rect = btn.getBoundingClientRect();
+                const btnCenterX = rect.left + rect.width / 2;
+                const btnCenterY = rect.top + rect.height / 2;
+                const distance = Math.sqrt(Math.pow(mouse.x - btnCenterX, 2) + Math.pow(mouse.y - btnCenterY, 2));
+                
+                if (distance < 250) {
+                    const angle = Math.atan2(btnCenterY - mouse.y, btnCenterX - mouse.x);
+                    const force = (250 - distance) * 2;
+                    btn.style.transform = `translate(${Math.cos(angle) * force}px, ${Math.sin(angle) * force}px) rotate(${force/4}deg)`;
+                } else {
+                    btn.style.transform = `translate(0, 0) rotate(0deg)`;
+                }
+            });
+        });
+
+        function spawnEmoji(e) {
+            for(let i=0; i<15; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'click-emoji';
+                emoji.innerText = Math.random() > 0.6 ? '💩' : (Math.random() > 0.5 ? '💤' : '💨');
+                emoji.style.left = (e.clientX || mouse.x) + (Math.random() * 200 - 100) + 'px';
+                emoji.style.top = (e.clientY || mouse.y) + 'px';
+                document.body.appendChild(emoji);
+                setTimeout(() => emoji.remove(), 1000);
+            }
+        }
+
+        function spawnTaunt(text, e) {
+            const t = document.createElement('div');
+            t.className = 'taunt-text';
+            t.innerText = text;
+            t.style.left = e.clientX + 'px';
+            t.style.top = e.clientY + 'px';
+            t.style.fontSize = (Math.random() * 20 + 25) + 'px';
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 2000);
+            spawnEmoji(e);
+        }
+
+        function startCountdown() {
+            const overlay = document.getElementById('countdown-overlay');
+            const numDisplay = document.getElementById('countdown-number');
+            const emojiDisplay = document.getElementById('countdown-emoji');
+            const warnContainer = document.getElementById('warning-container');
+            
+            overlay.style.display = 'flex';
+            let count = 5;
+
+            const interval = setInterval(() => {
+                count--;
+                numDisplay.innerText = count;
+                
+                // Ekran titremesi artıyor
+                overlay.style.animation = `shake ${0.5 / (6 - count)}s infinite`;
+                emojiDisplay.style.fontSize = (100 + (5 - count) * 100) + 'px';
+
+                // Rastgele uyarılar çıkart
+                for(let i=0; i < (5-count); i++) {
+                    const warn = document.createElement('div');
+                    warn.className = 'system-warning';
+                    warn.innerText = warnings[Math.floor(Math.random() * warnings.length)];
+                    warn.style.left = Math.random() * 80 + '%';
+                    warn.style.top = Math.random() * 90 + '%';
+                    warnContainer.appendChild(warn);
+                }
+
+                if (count <= 0) {
+                    clearInterval(interval);
+                    overlay.style.display = 'none';
+                    chaosMode();
+                }
+            }, 1000);
+        }
+
+        function chaosMode() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.body.classList.add('chaos-active');
+            
+            document.getElementById('main-title').innerHTML = "TAM BİR<br><span class='text-yellow-600'>KAKA</span><br><span class='text-white text-4xl'>ŞÖLENİ</span>";
+            document.getElementById('main-status').innerText = "!!! SİSTEM ÇÖKTÜ: TAHA HER YERDE !!!";
+            
+            document.querySelectorAll('.insult-card').forEach(card => {
+                const chaosTexts = ["TAHA KAKA", "YAKUP UYUMA", "ERGİNCAN BOŞ YAPMA", "BFL MAĞDURLARI", "MORTIS PRO (DEĞİL)"];
+                card.innerText = chaosTexts[Math.floor(Math.random() * chaosTexts.length)];
+                card.style.borderColor = "#ffc107";
+                card.style.fontSize = "1.5rem";
+                card.style.fontWeight = "900";
+            });
+
+            document.body.style.animation = 'shake 0.05s infinite';
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const e = { clientX: x, clientY: y };
+                spawnEmoji(e);
+                spawnTaunt(taunts[Math.floor(Math.random()*taunts.length)], e);
+                
+                const div = document.createElement('div');
+                div.className = 'taunt-text text-red-500';
+                div.innerText = "KAKA GELDİ!";
+                div.style.left = x + "px";
+                div.style.top = y + "px";
+                document.body.appendChild(div);
+                setTimeout(() => div.remove(), 500);
+            }, 50);
+        }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 10 + 2;
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.density = (Math.random() * 40) + 1;
+                this.color = ['#ffc107', '#3d2b1f', '#3b82f6', '#ef4444'][Math.floor(Math.random()*4)];
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            update() {
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < mouse.radius) {
+                    const force = (mouse.radius - dist) / mouse.radius;
+                    this.x -= (dx / dist) * force * this.density;
+                    this.y -= (dy / dist) * force * this.density;
+                } else {
+                    this.x -= (this.x - this.baseX) / 10;
+                    this.y -= (this.y - this.baseY) / 10;
+                }
+            }
+        }
+
+        function init() {
+            particles = [];
+            const count = (canvas.width * canvas.height) / 4000;
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.draw(); p.update(); });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize(); animate();
+
+        function reveal() {
+            document.querySelectorAll(".reveal").forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add("active");
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>
